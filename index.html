@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>UNESR - Epistemologías Educativas Ancestrales | Ciencia y Arte</title>
+    <!-- Bootstrap 5 CSS + Icons + Google Fonts (estilo académico) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefcf5;
+            color: #2c2b28;
+            scroll-behavior: smooth;
+        }
+
+        /* Tipografía académica para títulos y citas */
+        h1, h2, h3, h4, .academic-title {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+        }
+
+        /* Paleta terrosa y andina */
+        :root {
+            --terracota: #9e5e3a;
+            --pachamama: #3b6e4c;
+            --arcilla: #d9c8a9;
+            --texto-oscuro: #2c2b28;
+            --fondo-suave: #faf7ed;
+        }
+
+        .bg-unesr {
+            background-color: #1e3a2f;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #f3efdf 0%, #e7dfca 100%);
+            border-bottom: 4px solid var(--terracota);
+        }
+
+        .badge-pachamama {
+            background-color: var(--pachamama);
+            color: white;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+        }
+
+        .btn-outline-pachamama {
+            border: 2px solid var(--pachamama);
+            color: var(--pachamama);
+            transition: all 0.2s;
+        }
+
+        .btn-outline-pachamama:hover {
+            background-color: var(--pachamama);
+            color: white;
+        }
+
+        .card-academica {
+            border: none;
+            background: white;
+            border-radius: 1.25rem;
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            height: 100%;
+        }
+
+        .card-academica:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 24px 36px -16px rgba(0, 0, 0, 0.12);
+        }
+
+        .border-left-pachamama {
+            border-left: 6px solid var(--terracota);
+            background-color: #fffaf2;
+            padding: 1.5rem;
+            border-radius: 1rem;
+        }
+
+        .footer {
+            background-color: #1f2a1b;
+            color: #e2dccd;
+        }
+
+        .quote-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1.5;
+            color: #2d4a2c;
+        }
+
+        .autor-ref {
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #2c2b28;
+        }
+
+        .nav-link:hover {
+            color: var(--terracota);
+        }
+
+        .active-nav {
+            color: var(--pachamama);
+            border-bottom: 2px solid var(--pachamama);
+        }
+
+        /* scroll suave */
+        html {
+            scroll-padding-top: 80px;
+        }
+
+        .icono-ancestral {
+            font-size: 2.2rem;
+            color: var(--terracota);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                text-align: center;
+            }
+            .display-4 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de navegación académica -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top py-2">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-tree-fill text-success me-2"></i> UNESR <span style="font-weight: 400;">| Ciencia y Arte</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#epistemologias">Epistemologías</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sumak">Sumak Kawsay</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pedagogia">Pedagogía Propia</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#conclusiones">Reflexiones</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero principal: presentación académica -->
+    <section id="inicio" class="hero-section py-5">
+        <div class="container py-4">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-8">
+                    <span class="badge-pachamama d-inline-flex mb-3"><i class="bi bi-flower1 me-2"></i> Universidad Nacional Experimental Simón Rodríguez</span>
+                    <h1 class="display-4 fw-bold mb-3">Epistemologías Educativas Ancestrales<br> en Nuestra América</h1>
+                    <p class="lead fs-4 text-secondary-emphasis mb-4">“No solo mirar hacia el pasado, sino reconocer formas de conocimiento que desafían la estructura lineal del sistema educativo occidental”.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#epistemologias" class="btn btn-outline-pachamama rounded-pill px-4 py-2"><i class="bi bi-book-half me-2"></i>Explorar saberes</a>
+                        <a href="#pedagogia" class="btn btn-outline-secondary rounded-pill px-4 py-2"><i class="bi bi-heart me-2"></i>Pedagogía del Buen Vivir</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <i class="bi bi-globe-americas" style="font-size: 8rem; color: #9e5e3a80;"></i>
+                    <div class="mt-3 small text-muted">"Pachamama, comunidad y armonía"</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección: Introducción + enfoque descolonizador -->
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="border-left-pachamama">
+                    <div class="d-flex gap-3 align-items-start">
+                        <i class="bi bi-chat-quote-fill fs-1" style="color: #3b6e4c;"></i>
+                        <div>
+                            <p class="quote-text mb-2">Hablar de las epistemologías educativas ancestrales en nuestra América no es solo mirar hacia el pasado, es reconocer formas de conocimiento que siguen vivas y que desafían la estructura lineal y fragmentada del sistema educativo occidental, debido a que estas pedagogías no se basan en la acumulación de datos, sino en la reconexión con la vida.</p>
+                            <p class="mt-3">El objetivo principal es proponer un modelo de enseñanza que no busque únicamente el éxito individual o económico, sino la <strong>armonía entre las personas, su comunidad y la naturaleza</strong>. Una educación descolonizadora, colectiva y libre de competencias.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Eje 1: Descolonización del saber -->
+    <section id="epistemologias" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <i class="bi bi-brightness-alt-high fs-1" style="color: #9e5e3a;"></i>
+                <h2 class="mt-2">Descolonización del saber <br>y valoración ancestral</h2>
+                <div class="mx-auto" style="width: 70px; height: 3px; background-color: #3b6e4c;"></div>
+                <p class="lead text-muted mt-3">Cuestionar los modelos tradicionales importados para construir una pedagogía con identidad propia.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-academica p-4">
+                        <div class="icono-ancestral mb-3"><i class="bi bi-people-fill"></i></div>
+                        <h4>Aprendizaje colectivo</h4>
+                        <p>El conocimiento no se produce en soledad. Las comunidades ancestrales enseñan que el saber se teje en relaciones comunitarias, alejado del individualismo competitivo.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-academica p-4">
+                        <div class="icono-ancestral mb-3"><i class="bi bi-tree"></i></div>
+                        <h4>Respeto a la Pachamama</h4>
+                        <p>Integrar la sostenibilidad como eje transversal: formar estudiantes que entiendan la Tierra como madre y no como recurso. Un compromiso ético con la vida.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-academica p-4">
+                        <div class="icono-ancestral mb-3"><i class="bi bi-journal-bookmark-fill"></i></div>
+                        <h4>Saberes comunitarios</h4>
+                        <p>Recuperar prácticas, rituales y relatos orales que han sido invisibilizados. La escuela como espacio de revalorización de la memoria ancestral.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Sumak Kawsay (Buen Vivir) -->
+    <section id="sumak" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="https://placehold.co/600x400/f0ead8/5d6b4c?text=Sumak+Kawsay" alt="Cosmovisión andina" class="img-fluid rounded-4 shadow-lg" style="object-fit: cover; width: 100%;">
+                    <div class="mt-3 text-muted small text-center">"Buen Vivir: armonía entre ser humano, comunidad y naturaleza"</div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="ps-lg-4">
+                        <h2 class="academic-title display-6">Sumak Kawsay <br><span class="text-muted fs-3">o Buen Vivir</span></h2>
+                        <div class="my-4">
+                            <p>Surge como una cosmovisión ancestral que propone una relación armónica entre el ser humano, la comunidad y la naturaleza. No es un simple concepto andino, sino una <strong>filosofía de vida</strong> que trasciende la teoría política para convertirse en práctica social transformadora.</p>
+                            <div class="bg-white p-3 rounded-3 border-start border-4 border-success mt-4">
+                                <i class="bi bi-quote"></i>
+                                <p class="mb-0 fst-italic">Para que esta filosofía trascienda la teoría política y se convierta en una práctica social transformadora, es imperativo establecer las bases de una pedagogía propia.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pedagogía propia: arte, razón y sentimiento -->
+    <section id="pedagogia" class="py-5 bg-white">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-7">
+                    <h2 class="academic-title mb-4">Bases de una pedagogía propia<br> <span class="text-muted">el arte como libro abierto</span></h2>
+                    <p class="fs-5">Una pedagogía basada en el arte con visión de <strong>libros abiertos que cuentan quienes somos</strong>. Aceptar que la razón y los sentimientos encajan, e implica:</p>
+                    <div class="row mt-4">
+                        <div class="col-md-4 text-center mb-3">
+                            <i class="bi bi-hand-index-thumb fs-1" style="color:#9e5e3a;"></i>
+                            <div class="fw-bold mt-2">Manos</div>
+                            <small>para crear</small>
+                        </div>
+                        <div class="col-md-4 text-center mb-3">
+                            <i class="bi bi-suit-heart-fill fs-1" style="color:#c27a5e;"></i>
+                            <div class="fw-bold mt-2">Corazón</div>
+                            <small>para sentir lo que hacemos</small>
+                        </div>
+                        <div class="col-md-4 text-center mb-3">
+                            <i class="bi bi-brain fs-1" style="color:#3b6e4c;"></i>
+                            <div class="fw-bold mt-2">Cabeza</div>
+                            <small>para darle forma</small>
+                        </div>
+                    </div>
+                    <p class="mt-3">No existe dicotomía entre emoción y conocimiento: la educación ancestral nos enseña a integrar todas las dimensiones humanas. El aula se convierte en un espacio vivo de creación colectiva.</p>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card-academica p-4 h-100 d-flex flex-column justify-content-center" style="background: #fdf9ef;">
+                        <i class="bi bi-easel3 fs-1 mb-3" style="color:#6b4c3a;"></i>
+                        <h4>Arte y palabra</h4>
+                        <p>Los tejidos, cantos, danzas y narrativas son epistemologías que transmiten saberes agrícolas, astronómicos, espirituales. La escuela debe abrirse a estas expresiones como herramientas pedagógicas válidas.</p>
+                        <hr class="my-2">
+                        <div class="mt-2 small">"Ver el mundo con los pies en la tierra y la mirada en el horizonte comunitario"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusión y llamado transformador -->
+    <section id="conclusiones" class="py-5" style="background: #e9e2cf;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="text-center mb-5">
+                        <h2 class="academic-title">Conclusión: <br>hacia una escuela descolonizadora</h2>
+                        <div class="mx-auto" style="width: 80px; height: 2px; background: #9e5e3a;"></div>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="bg-white p-4 rounded-4 shadow-sm h-100">
+                                <i class="bi bi-building fs-2 mb-3" style="color:#3b6e4c;"></i>
+                                <h5>La escuela no debe ser instrucción para el mercado</h5>
+                                <p>Transformarla en un entorno de aprendizaje <strong>relacionar y descolonizador</strong>. Recuperar los saberes comunitarios y el respeto a la Pachamama como ejes fundamentales de una nueva educación.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="bg-white p-4 rounded-4 shadow-sm h-100">
+                                <i class="bi bi-people fs-2 mb-3" style="color:#9e5e3a;"></i>
+                                <h5>Solidaridad sobre competencia</h5>
+                                <p>Proponer un modelo pedagógico que priorice la <strong>solidaridad</strong> por encima del rendimiento individual y la <strong>sostenibilidad</strong> sobre el consumo desmedido. Una educación con sentido de pertenencia territorial.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-5 border-left-pachamama text-center bg-white-50">
+                        <p class="mb-2 fw-semibold">“La premisa es que la escuela deje de ser un espacio de mera instrucción técnica para el mercado laboral. Hay que transformarla en un entorno de aprendizaje relacionar y descolonizador”.</p>
+                        <hr class="w-25 mx-auto">
+                        <div class="autor-ref mt-2">
+                            <i class="bi bi-pen-fill me-1"></i> Flor Campos y Roxana Madrid<br>
+                            <span class="small text-secondary">Sistematización N°2 – UNESR, Ciencia y Arte</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cita final de cierre y agradecimiento -->
+    <div class="container my-4">
+        <div class="alert alert-warning bg-transparent border-0 text-center" role="alert">
+            <i class="bi bi-flower2 fs-3"></i>
+            <p class="mb-0">"Aprender con la vida, desde la vida y para la vida" — Cosmovisión ancestral</p>
+        </div>
+    </div>
+
+    <!-- Footer académico -->
+    <footer class="footer pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5 mb-4">
+                    <h5 class="text-white mb-3"><i class="bi bi-university me-2"></i>Universidad Nacional Experimental Simón Rodríguez</h5>
+                    <p>Unidad de estudio: Ciencia y Arte. Sistematización de experiencias educativas — Epistemologías Educativas Ancestrales en Nuestra América.</p>
+                    <div class="d-flex gap-3">
+                        <i class="bi bi-flower1 text-light-emphasis"></i>
+                        <i class="bi bi-tree-fill text-light-emphasis"></i>
+                        <i class="bi bi-globe2 text-light-emphasis"></i>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h6 class="text-white-50">Referencias conceptuales</h6>
+                    <ul class="list-unstyled small">
+                        <li>Sumak Kawsay / Buen Vivir</li>
+                        <li>Pedagogías descolonizadoras</li>
+                        <li>Saberes comunitarios y Pachamama</li>
+                        <li>Educación para la armonía</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h6 class="text-white-50">Autoras</h6>
+                    <p class="mb-1">Flor Campos</p>
+                    <p>Roxana Madrid</p>
+                    <p class="small">Venezuela, 2025 · GitHub Pages</p>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center small">
+                <i class="bi bi-c-circle"></i> Sistematización N°2 — Ciencia y Arte, UNESR. Diseño académico para la memoria ancestral y el Buen Vivir.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS + Popper para interacciones (scrollspy opcional) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JavaScript adicional para resaltar navegación activa y scroll suave manual (complemento) -->
+    <script>
+        (function() {
+            // Navegación suave para todos los enlaces internos (prevenir comportamiento por defecto)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if(targetId === "#" || targetId === "") return;
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        e.preventDefault();
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        // Actualizar la URL sin salto brusco (historial)
+                        history.pushState(null, null, targetId);
+                        // Cambio de clase activa en navbar (estilo)
+                        document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active', 'active-nav'));
+                        const correspondingLink = document.querySelector(`.nav-link[href="${targetId}"]`);
+                        if(correspondingLink) {
+                            correspondingLink.classList.add('active', 'active-nav');
+                        }
+                    }
+                });
+            });
+            
+            // Resaltar enlace activo según scroll (IntersectionObserver para mejora)
+            const sections = document.querySelectorAll('section[id], div[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        const currentId = entry.target.getAttribute('id');
+                        if(currentId) {
+                            navLinks.forEach(link => {
+                                link.classList.remove('active', 'active-nav');
+                                const href = link.getAttribute('href');
+                                if(href === `#${currentId}`) {
+                                    link.classList.add('active', 'active-nav');
+                                }
+                            });
+                        }
+                    }
+                });
+            }, { threshold: 0.4, rootMargin: "-70px 0px -30px 0px" });
+            
+            sections.forEach(section => {
+                if(section.id) observer.observe(section);
+            });
+            
+            // Ajuste manual al cargar: detectar hash inicial
+            if(window.location.hash) {
+                const target = document.querySelector(window.location.hash);
+                if(target) {
+                    setTimeout(() => {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 100);
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
